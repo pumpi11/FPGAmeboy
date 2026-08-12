@@ -9,7 +9,7 @@ module registri(
     input logic [2:0] sel16,      // signal select 16 izbira na kateri par 8 bitnih registrov (oz. PC, SP) bomo pisali (BC/DE/HL/SP/PC/AF)
     input logic [15:0] wd16,      // 16 bitni write data nosi vrednost ki se bo zapisala na izbrani par registrov
     input logic we_f,             // refister F bo imel posebaj kanal za pisanje (zastavice)
-    input logic [3:0] wd_f,        
+    input logic [3:0] wd_f,
     output logic [7:0] A,         // 8 bitni outputi osnovnih registrov
     output logic [7:0] B,
     output logic [7:0] C,
@@ -21,9 +21,9 @@ module registri(
     output logic [15:0] SP,       // 16 bitna outputa stack pointerja in program counterja
     output logic [15:0] PC
     );
-    
-    
-    
+
+
+
     always_ff @(posedge clk) begin
         if (rst) begin // https://gbdev.io/pandocs/Power_Up_Sequence.html?highlight=power%20up#cpu-registers
             A <= 8'h01;
@@ -58,11 +58,11 @@ module registri(
                     3'd5: {A,F} <= wd16;
                 endcase
             end
-        
+
             if (we_f) begin // posodobitev zastavic tece mimo sel8/16
                 F <= {wd_f, 4'b0000};
             end
         end
     end
-    
+
 endmodule
