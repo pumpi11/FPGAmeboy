@@ -48,7 +48,8 @@ module registri(
                     3'd6: ; // [HL] -> v pomnilniku
                     3'd7: A <= wd8;
                 endcase
-            end else if (we16) begin
+            end
+            if (we16) begin
                 case(sel16)//BC/DE/HL/SP/PC/AF
                     3'd0: {B,C} <= wd16;
                     3'd1: {D,E} <= wd16;
