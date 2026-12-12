@@ -1,0 +1,3 @@
+// moj testni program
+@0100 //pove da začnem pisati na naslovu 100
+80 81 82 // 80 je na naslovu 100, 81 na naslovu 101, etc.
